@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة الشحن الاحترافية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:radial-gradient(1000px 500px at 80% -10%,#2a2140 0%,transparent 60%),radial-gradient(800px 400px at 10% 0%,#1d2a4a 0%,transparent 55%),#0a0e1a;color:#f5f1e6;min-height:100vh}
+header{text-align:center;padding:38px 16px 10px}
+.logo{font-size:44px}
+h1{font-size:34px;font-weight:900;background:linear-gradient(90deg,#f6d365,#d4af37,#f9e79f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9b3a4;margin-top:6px;font-size:15px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:22px 12px 6px;position:sticky;top:0;background:rgba(10,14,26,.85);backdrop-filter:blur(10px);z-index:5}
+.tab{border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.04);color:#f5f1e6;padding:9px 22px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;transition:.25s}
+.tab.active{background:linear-gradient(135deg,#d4af37,#b8860b);color:#14100a;border-color:transparent;box-shadow:0 6px 22px rgba(212,175,55,.35)}
+main{max-width:1100px;margin:auto;padding:22px 16px 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.28);border-radius:22px;padding:24px 20px;text-align:center;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.7);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:var(--c,#d4af37)}
+.co{font-weight:800;color:var(--c,#d4af37);font-size:17px}
+.gb{font-size:30px;font-weight:900;margin:10px 0 2px}
+.units{color:#cfc9b8;font-size:16px}
+.price{font-size:26px;font-weight:900;color:#f6d365;margin:14px 0 2px}
+.dur{color:#9d968a;font-size:14px;margin-bottom:16px}
+.btn{width:100%;border:0;border-radius:14px;padding:13px;font-size:17px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#e8c766,#b8860b);color:#171106;transition:.2s}
+.btn:hover{filter:brightness(1.12)}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,6,12,.78);backdrop-filter:blur(6px);z-index:20;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.box{background:linear-gradient(165deg,#171d30,#0d1120);border:1px solid rgba(212,175,55,.5);border-radius:24px;max-width:420px;width:100%;padding:30px 24px;text-align:center;animation:pop .3s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.box h2{font-size:23px;font-weight:900;color:#f6d365}
+.box p{color:#cfc9b8;margin:10px 0 18px;line-height:1.7}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.05);color:#fff;font-size:20px;text-align:center;letter-spacing:2px;outline:none}
+input:focus{border-color:#d4af37}
+.row{display:flex;gap:10px;margin-top:16px}
+.cancel{flex:1;padding:13px;border-radius:14px;border:1px solid #444;background:transparent;color:#ddd;font-size:16px;font-weight:700;cursor:pointer}
+.ok{flex:2}
+.check{font-size:64px}
+.err{color:#ff8a8a;font-size:14px;min-height:20px;margin-top:8px}
+footer{text-align:center;color:#8b8578;padding:0 16px 34px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡</div>
+<h1>بوابة الشحن الاحترافية</h1>
+<p class="sub">اختر باقتك واشحن في ثوانٍ — فودافون، اتصالات، أورانج، WE</p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main><div class="grid" id="grid"></div></main>
+<footer>بوابة الشحن الاحترافية © 2026</footer>
+
+<div class="modal" id="modal">
+<div class="box" id="step1">
+<h2>شحن باقة</h2>
+<p id="selInfo"></p>
+<input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
+<div class="err" id="err"></div>
+<div class="row">
+<button class="cancel" onclick="closeModal()">إلغاء</button>
+<button class="btn ok" onclick="confirmCharge()">تأكيد الشحن</button>
+</div>
+</div>
+<div class="box" id="step2" style="display:none">
+<div class="check">✅</div>
+<h2>تمت العملية بنجاح!</h2>
+<p id="doneInfo"></p>
+<button class="btn" onclick="closeModal()">تمام</button>
+</div>
+</div>
+
+<script>
+const DATA={
+"فودافون":{color:"#e60000",plans:[[70,9000,150,"3 شهور"],[32,9000,105,"شهرين"],[17,5000,80,"شهر"]]},
+"اتصالات":{color:"#3fae2a",plans:[[70,9000,150,"3 شهور"],[50,6500,115,"3 شهور"],[25,4300,85,"شهر"]]},
+"أورانج":{color:"#ff7900",plans:[[70,4500,140,"3 شهور"],[50,4600,120,"3 شهور"],[35,5000,95,"3 شهور"]]},
+"وي (WE)":{color:"#7b2d8b",plans:[[65,5500,190,"3 شهور"],[47,4900,120,"3 شهور"],[16,3500,85,"شهرين"]]}
+};
+let current="الكل",selected=null;
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+["الكل",...Object.keys(DATA)].forEach(name=>{
+ const b=document.createElement('button');b.className='tab'+(name===current?' active':'');b.textContent=name;
+ b.onclick=()=>{current=name;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.textContent===name));render()};
+ tabs.appendChild(b);
+});
+function render(){
+ grid.innerHTML='';
+ Object.entries(DATA).forEach(([co,d])=>{
+  if(current!=="الكل"&&current!==co)return;
+  d.plans.forEach(([gb,units,price,dur])=>{
+   const c=document.createElement('div');c.className='card';c.style.setProperty('--c',d.color);
+   c.innerHTML=`<div class="co">${co}</div><div class="gb">${gb} جيجا</div><div class="units">+ ${units.toLocaleString('en')} وحدة</div><div class="price">${price} ج.م</div><div class="dur">لمدة ${dur}</div><button class="btn">اشحن الآن</button>`;
+   c.querySelector('button').onclick=()=>openModal(co,gb,units,price,dur);
+   grid.appendChild(c);
+  });
+ });
+}
+function openModal(co,gb,units,price,dur){
+ selected={co,gb,units,price,dur};
+ document.getElementById('selInfo').innerHTML=`باقة <b>${co}</b>: ${gb} جيجا + ${units.toLocaleString('en')} وحدة<br>السعر ${price} ج.م — لمدة ${dur}<br>اكتب رقم الموبايل اللي هيتشحن:`;
+ document.getElementById('phone').value='';document.getElementById('err').textContent='';
+ document.getElementById('step1').style.display='block';document.getElementById('step2').style.display='none';
+ document.getElementById('modal').classList.add('open');
+ setTimeout(()=>document.getElementById('phone').focus(),100);
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function confirmCharge(){
+ const phone=document.getElementById('phone').value.trim();
+ if(!/^01[0-9]{9}$/.test(phone)){document.getElementById('err').textContent='اكتب رقم موبايل صحيح من 11 رقم بيبدأ بـ 01';return}
+ document.getElementById('doneInfo').innerHTML=`تم شحن باقة ${selected.co} (${selected.gb} جيجا + ${selected.units.toLocaleString('en')} وحدة) بنجاح<br>على رقم <b dir="ltr">${phone}</b>`;
+ document.getElementById('step1').style.display='none';document.getElementById('step2').style.display='block';
+}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+render();
+</script>
+</body>
+</html>
