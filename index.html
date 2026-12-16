@@ -3,119 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بوابة الشحن الاحترافية</title>
+<title>اطلب الآن عبر الواتساب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:radial-gradient(1000px 500px at 80% -10%,#2a2140 0%,transparent 60%),radial-gradient(800px 400px at 10% 0%,#1d2a4a 0%,transparent 55%),#0a0e1a;color:#f5f1e6;min-height:100vh}
-header{text-align:center;padding:38px 16px 10px}
-.logo{font-size:44px}
-h1{font-size:34px;font-weight:900;background:linear-gradient(90deg,#f6d365,#d4af37,#f9e79f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#b9b3a4;margin-top:6px;font-size:15px}
-.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:22px 12px 6px;position:sticky;top:0;background:rgba(10,14,26,.85);backdrop-filter:blur(10px);z-index:5}
-.tab{border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.04);color:#f5f1e6;padding:9px 22px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;transition:.25s}
-.tab.active{background:linear-gradient(135deg,#d4af37,#b8860b);color:#14100a;border-color:transparent;box-shadow:0 6px 22px rgba(212,175,55,.35)}
-main{max-width:1100px;margin:auto;padding:22px 16px 50px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.28);border-radius:22px;padding:24px 20px;text-align:center;transition:.25s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.7);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.card::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:var(--c,#d4af37)}
-.co{font-weight:800;color:var(--c,#d4af37);font-size:17px}
-.gb{font-size:30px;font-weight:900;margin:10px 0 2px}
-.units{color:#cfc9b8;font-size:16px}
-.price{font-size:26px;font-weight:900;color:#f6d365;margin:14px 0 2px}
-.dur{color:#9d968a;font-size:14px;margin-bottom:16px}
-.btn{width:100%;border:0;border-radius:14px;padding:13px;font-size:17px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#e8c766,#b8860b);color:#171106;transition:.2s}
-.btn:hover{filter:brightness(1.12)}
-.modal{display:none;position:fixed;inset:0;background:rgba(4,6,12,.78);backdrop-filter:blur(6px);z-index:20;align-items:center;justify-content:center;padding:16px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:linear-gradient(160deg,#0b1020,#141b33 60%,#0b1020);color:#fff;min-height:100vh;padding:28px 16px 50px}
+.wrap{max-width:760px;margin:0 auto}
+.order{text-align:center;margin-bottom:30px}
+.order h1{font-size:clamp(28px,6vw,44px);font-weight:900;color:#f5c542}
+.wa{display:inline-flex;align-items:center;gap:14px;margin-top:12px;text-decoration:none;color:#fff;background:rgba(37,211,102,.12);border:2px solid #25d366;border-radius:60px;padding:10px 28px;transition:.25s}
+.wa:hover{background:#25d366;transform:scale(1.04)}
+.wa .num{font-size:clamp(34px,8vw,56px);font-weight:900;letter-spacing:2px;direction:ltr}
+.wa svg{width:44px;height:44px;fill:#25d366;flex:none}
+.wa:hover svg{fill:#fff}
+.carrier{margin-bottom:30px}
+.carrier h2{font-size:30px;font-weight:900;margin-bottom:12px;padding-right:14px;border-right:6px solid var(--c);color:var(--c)}
+.pkg{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;margin-bottom:10px;transition:.25s;cursor:pointer}
+.pkg:hover{transform:scale(1.035);background:rgba(255,255,255,.13);border-color:var(--c);box-shadow:0 10px 34px -8px var(--c)}
+.pkg .info{font-size:clamp(19px,4.4vw,26px);font-weight:700;line-height:1.5}
+.pkg .info b{font-size:clamp(24px,5.6vw,34px);font-weight:900}
+.pkg .valid{color:#f5c542;font-weight:900}
+.pkg .price{font-size:clamp(26px,6vw,38px);font-weight:900;color:#f5c542;white-space:nowrap}
+.pkg .price small{font-size:16px}
+.charge{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:40px;padding:8px 26px;font-size:20px;font-weight:900;cursor:pointer;transition:.25s;white-space:nowrap}
+.pkg:hover .charge{background:var(--c);border-color:var(--c);box-shadow:0 0 22px var(--c)}
+.modal{position:fixed;inset:0;background:rgba(4,6,14,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
 .modal.open{display:flex}
-.box{background:linear-gradient(165deg,#171d30,#0d1120);border:1px solid rgba(212,175,55,.5);border-radius:24px;max-width:420px;width:100%;padding:30px 24px;text-align:center;animation:pop .3s}
-@keyframes pop{from{transform:scale(.92);opacity:0}}
-.box h2{font-size:23px;font-weight:900;color:#f6d365}
-.box p{color:#cfc9b8;margin:10px 0 18px;line-height:1.7}
-input{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.05);color:#fff;font-size:20px;text-align:center;letter-spacing:2px;outline:none}
-input:focus{border-color:#d4af37}
-.row{display:flex;gap:10px;margin-top:16px}
-.cancel{flex:1;padding:13px;border-radius:14px;border:1px solid #444;background:transparent;color:#ddd;font-size:16px;font-weight:700;cursor:pointer}
-.ok{flex:2}
-.check{font-size:64px}
-.err{color:#ff8a8a;font-size:14px;min-height:20px;margin-top:8px}
-footer{text-align:center;color:#8b8578;padding:0 16px 34px;font-size:14px}
+.sheet{background:linear-gradient(165deg,#1a2342,#10162b);border:1px solid rgba(245,197,66,.45);border-radius:28px;max-width:440px;width:100%;padding:34px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85) translateY(30px);opacity:0}}
+.sheet .badge{display:inline-block;background:var(--c,#f5c542);color:#fff;font-weight:900;font-size:19px;border-radius:40px;padding:5px 22px;margin-bottom:14px}
+.sheet h3{font-size:30px;font-weight:900;line-height:1.5}
+.sheet .p{font-size:44px;font-weight:900;color:#f5c542;margin:8px 0 20px}
+.sheet input{width:100%;padding:16px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:26px;font-weight:900;text-align:center;letter-spacing:2px;outline:none;direction:ltr}
+.sheet input:focus{border-color:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.25)}
+.err{color:#ff7b7b;font-weight:700;min-height:26px;margin-top:8px}
+.go{width:100%;margin-top:10px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border:none;border-radius:16px;padding:16px;font-size:24px;font-weight:900;cursor:pointer;transition:.25s}
+.go:hover{transform:scale(1.03);box-shadow:0 12px 30px -8px #25d366}
+.close{margin-top:14px;background:none;border:none;color:#aab;font-size:17px;cursor:pointer;font-weight:700}
+.done .tick{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,#25d366,#128c7e);display:flex;align-items:center;justify-content:center;font-size:54px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">⚡</div>
-<h1>بوابة الشحن الاحترافية</h1>
-<p class="sub">اختر باقتك واشحن في ثوانٍ — فودافون، اتصالات، أورانج، WE</p>
-</header>
-<nav class="tabs" id="tabs"></nav>
-<main><div class="grid" id="grid"></div></main>
-<footer>بوابة الشحن الاحترافية © 2026</footer>
-
+<div class="wrap">
+  <div class="order">
+    <h1>اطلب الآن عبر الواتساب</h1>
+    <a class="wa" href="https://wa.me/201150770665" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L4.6 29l7.3-1.9c1.3.7 2.7 1 4.1 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.4 0-2.8-.4-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3c-.9-1.3-1.3-2.8-1.3-4.4C8 11.4 11.6 7.9 16 7.9s8 3.5 8 7.6-3.6 9.1-8 9.1zm4.4-6.6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+      <span class="num">01150770665</span>
+    </a>
+  </div>
+  <div id="list"></div>
+</div>
 <div class="modal" id="modal">
-<div class="box" id="step1">
-<h2>شحن باقة</h2>
-<p id="selInfo"></p>
-<input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
-<div class="err" id="err"></div>
-<div class="row">
-<button class="cancel" onclick="closeModal()">إلغاء</button>
-<button class="btn ok" onclick="confirmCharge()">تأكيد الشحن</button>
+  <div class="sheet" id="sheet">
+    <div id="formView">
+      <span class="badge" id="mCarrier"></span>
+      <h3 id="mPkg"></h3>
+      <div class="p" id="mPrice"></div>
+      <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
+      <div class="err" id="err"></div>
+      <button class="go" id="confirm">تأكيد الشحن</button>
+      <br><button class="close" id="closeBtn">إلغاء</button>
+    </div>
+    <div id="doneView" class="done" style="display:none">
+      <div class="tick">✓</div>
+      <h3>تمت العملية بنجاح!</h3>
+      <p id="doneTxt" style="font-size:21px;font-weight:700;margin-top:10px;line-height:1.7"></p>
+      <button class="go" id="doneClose">تمام</button>
+    </div>
+  </div>
 </div>
-</div>
-<div class="box" id="step2" style="display:none">
-<div class="check">✅</div>
-<h2>تمت العملية بنجاح!</h2>
-<p id="doneInfo"></p>
-<button class="btn" onclick="closeModal()">تمام</button>
-</div>
-</div>
-
 <script>
-const DATA={
-"فودافون":{color:"#e60000",plans:[[70,9000,150,"3 شهور"],[32,9000,105,"شهرين"],[17,5000,80,"شهر"]]},
-"اتصالات":{color:"#3fae2a",plans:[[70,9000,150,"3 شهور"],[50,6500,115,"3 شهور"],[25,4300,85,"شهر"]]},
-"أورانج":{color:"#ff7900",plans:[[70,4500,140,"3 شهور"],[50,4600,120,"3 شهور"],[35,5000,95,"3 شهور"]]},
-"وي (WE)":{color:"#7b2d8b",plans:[[65,5500,190,"3 شهور"],[47,4900,120,"3 شهور"],[16,3500,85,"شهرين"]]}
-};
-let current="الكل",selected=null;
-const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
-["الكل",...Object.keys(DATA)].forEach(name=>{
- const b=document.createElement('button');b.className='tab'+(name===current?' active':'');b.textContent=name;
- b.onclick=()=>{current=name;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.textContent===name));render()};
- tabs.appendChild(b);
-});
-function render(){
- grid.innerHTML='';
- Object.entries(DATA).forEach(([co,d])=>{
-  if(current!=="الكل"&&current!==co)return;
-  d.plans.forEach(([gb,units,price,dur])=>{
-   const c=document.createElement('div');c.className='card';c.style.setProperty('--c',d.color);
-   c.innerHTML=`<div class="co">${co}</div><div class="gb">${gb} جيجا</div><div class="units">+ ${units.toLocaleString('en')} وحدة</div><div class="price">${price} ج.م</div><div class="dur">لمدة ${dur}</div><button class="btn">اشحن الآن</button>`;
-   c.querySelector('button').onclick=()=>openModal(co,gb,units,price,dur);
-   grid.appendChild(c);
+const data=[
+ {name:'فودافون',color:'#e60000',pkgs:[
+  {gb:40,units:7500,price:125,valid:'3 شهور'},
+  {gb:32,units:9000,price:105,valid:'شهرين'},
+  {gb:17,units:5000,price:80,valid:'شهر'}]},
+ {name:'اتصالات',color:'#00a651',pkgs:[
+  {gb:70,units:9000,price:150,valid:'3 شهور'},
+  {gb:50,units:6500,price:115,valid:'3 شهور'},
+  {gb:25,units:4300,price:85,valid:'شهر'}]},
+ {name:'أورانج',color:'#ff7900',pkgs:[
+  {gb:70,units:4500,price:140,valid:'3 شهور'},
+  {gb:50,units:4600,price:120,valid:'3 شهور'},
+  {gb:35,units:5000,price:95,valid:'3 شهور'}]},
+ {name:'وي (WE)',color:'#7b2d8b',pkgs:[
+  {gb:65,units:5500,price:190,valid:'3 شهور'},
+  {gb:47,units:4900,price:120,valid:'3 شهور'},
+  {gb:16,units:3500,price:85,valid:'شهرين'}]}
+];
+const list=document.getElementById('list');
+data.forEach(c=>{
+  const sec=document.createElement('section');
+  sec.className='carrier';sec.style.setProperty('--c',c.color);
+  sec.innerHTML='<h2>'+c.name+'</h2>';
+  c.pkgs.forEach(p=>{
+    const row=document.createElement('div');
+    row.className='pkg';
+    row.innerHTML='<div class="info"><b>'+p.gb+' جيجا</b> + <b>'+p.units+' وحدة</b><br>الصلاحية: <span class="valid">'+p.valid+'</span></div>'+
+      '<div class="price">'+p.price+' <small>ج.م</small></div>'+
+      '<button class="charge">شحن</button>';
+    row.onclick=()=>openModal(c,p);
+    sec.appendChild(row);
   });
- });
+  list.appendChild(sec);
+});
+const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
+let cur=null;
+function openModal(c,p){
+  cur={c,p};
+  sheet.style.setProperty('--c',c.color);
+  document.getElementById('mCarrier').textContent=c.name;
+  document.getElementById('mPkg').textContent=p.gb+' جيجا + '+p.units+' وحدة — '+p.valid;
+  document.getElementById('mPrice').textContent=p.price+' ج.م';
+  document.getElementById('phone').value='';
+  document.getElementById('err').textContent='';
+  document.getElementById('formView').style.display='block';
+  document.getElementById('doneView').style.display='none';
+  modal.classList.add('open');
+  setTimeout(()=>document.getElementById('phone').focus(),150);
 }
-function openModal(co,gb,units,price,dur){
- selected={co,gb,units,price,dur};
- document.getElementById('selInfo').innerHTML=`باقة <b>${co}</b>: ${gb} جيجا + ${units.toLocaleString('en')} وحدة<br>السعر ${price} ج.م — لمدة ${dur}<br>اكتب رقم الموبايل اللي هيتشحن:`;
- document.getElementById('phone').value='';document.getElementById('err').textContent='';
- document.getElementById('step1').style.display='block';document.getElementById('step2').style.display='none';
- document.getElementById('modal').classList.add('open');
- setTimeout(()=>document.getElementById('phone').focus(),100);
-}
-function closeModal(){document.getElementById('modal').classList.remove('open')}
-function confirmCharge(){
- const phone=document.getElementById('phone').value.trim();
- if(!/^01[0-9]{9}$/.test(phone)){document.getElementById('err').textContent='اكتب رقم موبايل صحيح من 11 رقم بيبدأ بـ 01';return}
- document.getElementById('doneInfo').innerHTML=`تم شحن باقة ${selected.co} (${selected.gb} جيجا + ${selected.units.toLocaleString('en')} وحدة) بنجاح<br>على رقم <b dir="ltr">${phone}</b>`;
- document.getElementById('step1').style.display='none';document.getElementById('step2').style.display='block';
-}
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-render();
+function closeModal(){modal.classList.remove('open')}
+document.getElementById('closeBtn').onclick=closeModal;
+document.getElementById('doneClose').onclick=closeModal;
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+document.getElementById('confirm').onclick=()=>{
+  const v=document.getElementById('phone').value.trim();
+  if(!/^01[0-9]{9}$/.test(v)){
+    document.getElementById('err').textContent='اكتب رقم موبايل صحيح 11 رقم يبدأ بـ 01';
+    return;
+  }
+  document.getElementById('doneTxt').innerHTML='تم شحن باقة '+cur.c.name+'<br>'+cur.p.gb+' جيجا + '+cur.p.units+' وحدة<br>على الرقم <span dir="ltr">'+v+'</span>';
+  document.getElementById('formView').style.display='none';
+  document.getElementById('doneView').style.display='block';
+};
 </script>
 </body>
 </html>
